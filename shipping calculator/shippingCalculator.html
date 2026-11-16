@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipping</title>
+</head>
+<body>
+    <p>Amazon shipping calculator</p>
+    <p>Orders under $40 = +$10 shipping.</p>
+    <p>Orders above $40 = FREE shipping.</p>
+    <input class="user-input" placeholder="Cost of order" onkeydown="Key()">
+    <button class="btn-calc" onclick="btnCalc()">Calculate</button>
+    <p class="result"></p>
+
+    <script>
+        function btnCalc(){
+            const rawInput = document.querySelector('.user-input').value;
+            const numberConvert = Number(rawInput);
+            if (numberConvert > 40) {
+                document.querySelector('.result').innerHTML = `$${numberConvert}`;
+            }else{
+                document.querySelector('.result').innerHTML = `$${numberConvert + 10}`;
+            }
+        }
+        function Key(){
+            if(event.key === 'Enter'){
+                btnCalc();
+            }
+        }
+    </script>
+</body>
+</html>

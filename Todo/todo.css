@@ -1,0 +1,33 @@
+.add-button{
+    background-color: green;
+    color: white;
+    font-family:cursive;
+    border-radius: 10px;
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-top: 2px;
+    padding-bottom: 3px; 
+}
+.delete-todo{
+    background-color: red;
+    color: rgb(255, 248, 248);
+    font-family:monospace;
+    border-radius: 5px;
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-top: 2px;
+    padding-bottom: 2px; 
+}
+
+.display-todo{
+    display: grid;
+    grid-template-columns: 200px 150px 100px;
+    gap: 15px;
+    padding-top: 30px;
+}
+
+.input-div{
+    display: grid;
+    grid-template-columns: 200px 150px 100px;
+    gap: 15px;
+}
