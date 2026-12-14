@@ -22,6 +22,21 @@ function resetScore(){
 //     };
 // }
 
+document.querySelector('.rock-button-event').addEventListener('click', () => {
+    playGame('paper');
+}); //by using eventlistener
+
+//keydown i.e. by pressing s,r,p for scissor, rock and paper respectively.
+document.body.addEventListener('keydown', (event) => {
+    if(event.key === 'r' || event.key === 'R'){
+        playGame('rock');
+    }else if(event.key === 'p' || event.key === 'P'){
+        playGame('paper');
+    }else if(event.key === 's'|| event.key === 'S'){
+        playGame('scissor');
+    }
+});
+
 function playGame(playerMove) {
     const computerMove = pickComputerMove();
     console.log("Computer:", computerMove);
