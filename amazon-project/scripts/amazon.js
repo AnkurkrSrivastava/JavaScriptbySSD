@@ -47,7 +47,7 @@ products.forEach((products) => {
         </div>
 
         <button class="add-to-cart-button button-primary js-add-to-cart"
-        data-product-id='${products.name}'>
+        data-product-id='${products.id}'>
         Add to Cart
         </button>
     </div>
@@ -58,7 +58,7 @@ document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
     button.addEventListener('click', () => {
-        const productName = button.dataset.productId;
+        const productId = button.dataset.productId;
         
         let matchingItem;
 
@@ -76,5 +76,12 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
             quantity: 1
         });
         }
+
+        let cartQuantity = 0;
+        cart.forEach((item) => {
+            cartQuantity += item.quantity;
+        });
+
+        document.querySelector('.cart-quantity').innerHTML = cartQuantity;
     });
 });
